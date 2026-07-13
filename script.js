@@ -136,16 +136,73 @@ if (cursorDot && canHover) {
   requestAnimationFrame(tick);
 }
 
-// Essay cards: play video on hover, pause on mouse leave
-document.querySelectorAll('.essay').forEach((card) => {
-  const video = card.querySelector('.essay-video');
-  if (!video) return;
+const essayCards = Array.from(document.querySelectorAll('.essay'));
 
-  card.addEventListener('mouseenter', () => {
-    video.play().catch(() => {});
-  });
+if (canHover) {
+  // Desktop/trackpad: play video on hover, pause on mouse leave
+  essayCards.forEach((card) => {
+    const video = card.querySelector('.essay-video');
+    if (!video) return;
 
-  card.addEventListener('mouseleave', () => {
-    video.pause();
+    card.addEventListener('mouseenter', () => {
+      video.play().catch(() => {});
+    });
+
+    card.addEventListener('mouseleave', () => {
+      video.pause();
+    });
   });
-});
+} else if (essayCards.length) {
+  // Touch (mobile/tablet): auto-play whichever card sits closest to the
+  // viewport center as the user scrolls, pausing every other card.
+  let activeVideo = null;
+  let ticking = false;
+
+  const updateActiveCard = () => {
+    ticking = false;
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+
+    let closestVideo = null;
+    let closestDistance = Infinity;
+
+    essayCards.forEach((card) => {
+      if (card.offsetParent === null) return;
+      const video = card.querySelector('.essay-video');
+      if (!video) return;
+
+      const rect = card.getBoundingClientRect();
+      const isVisible =
+        rect.bottom > 0 && rect.top < window.innerHeight &&
+        rect.right > 0 && rect.left < window.innerWidth;
+      if (!isVisible) return;
+
+      const dx = rect.left + rect.width / 2 - centerX;
+      const dy = rect.top + rect.height / 2 - centerY;
+      const distance = Math.hypot(dx, dy);
+
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestVideo = video;
+      }
+    });
+
+    if (closestVideo !== activeVideo) {
+      if (activeVideo) activeVideo.pause();
+      if (closestVideo) closestVideo.play().catch(() => {});
+      activeVideo = closestVideo;
+    }
+  };
+
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(updateActiveCard);
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  if (grid) grid.addEventListener('scroll', onScroll, { passive: true });
+
+  updateActiveCard();
+}
