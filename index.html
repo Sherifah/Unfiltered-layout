@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unfiltered — On the messy, beautiful reality of connection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Merriweather+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <div class="grunge-overlay" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#essays">Essays</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#journals">Journals</a>
+      <a href="#contact">Contact us</a>
+    </nav>
+
+    <div class="mobile-navbar">
+      <span class="mobile-navbar-label">About</span>
+      <button type="button" class="menu-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="mobile-menu">{ Open }</button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" inert>
+    <div class="mobile-menu-bar">
+      <span class="mobile-menu-brand">Unfiltered</span>
+      <button type="button" class="menu-close">{ Close }</button>
+    </div>
+    <ul class="mobile-menu-list">
+      <li><a href="#about">About<span class="arrow-circle">&#8594;</span></a></li>
+      <li><a href="#essays">Essays<span class="arrow-circle">&#8594;</span></a></li>
+      <li><a href="#philosophy">Philosophy<span class="arrow-circle">&#8594;</span></a></li>
+      <li><a href="#journals">Journals<span class="arrow-circle">&#8594;</span></a></li>
+      <li><a href="#contact">Contact us<span class="arrow-circle">&#8594;</span></a></li>
+    </ul>
+  </div>
+
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline poster="assets/essay-field.png">
+      <source src="assets/hero-video.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-texts">
+        <h1>On the messy, beautiful reality of connection.</h1>
+        <p>unfiltered essays and perspectives on why we hurt the ones we love—and how to fix it.</p>
+      </div>
+
+      <a href="#essays" class="btn">
+        <span class="btn-inner"><span class="btn-label">Read love stories</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="body-section" id="essays">
+    <div class="headers">
+      <h2>Featured essays</h2>
+      <p>perspectives that stay with you</p>
+    </div>
+
+    <div class="essay-grid" id="essay-grid">
+      <article class="essay essay--1">
+        <div class="essay-image">
+          <video class="essay-video" src="assets/essay-field-video.mp4" poster="assets/essay-field.png" muted loop playsinline preload="metadata" aria-label="A father and daughter sitting together in a sunlit field"></video>
+        </div>
+        <p class="essay-caption">Why we close up when we need each other the most.</p>
+      </article>
+
+      <article class="essay essay--2">
+        <div class="essay-image">
+          <video class="essay-video" src="assets/essay-stairs-video.mp4" poster="assets/essay-stairs.png" muted loop playsinline preload="metadata" aria-label="A couple lying on stone steps, holding hands, dressed in gold"></video>
+        </div>
+        <p class="essay-caption">Choosing each other again on the hardest days.</p>
+      </article>
+
+      <article class="essay essay--3">
+        <div class="essay-image">
+          <video class="essay-video" src="assets/essay-house-video.mp4" poster="assets/essay-house.png" muted loop playsinline preload="metadata" aria-label="An elderly couple embracing in front of their home"></video>
+        </div>
+        <p class="essay-caption">The silent battles we fight inside long-term commitment.</p>
+      </article>
+
+      <article class="essay essay--4">
+        <div class="essay-image">
+          <video class="essay-video" src="assets/essay-flower-video.mp4" poster="assets/essay-flowers.png" muted loop playsinline preload="metadata" aria-label="A hand reaching out to receive a bouquet of pink flowers"></video>
+        </div>
+        <p class="essay-caption">Relearning the art of an honest apology.</p>
+      </article>
+
+      <article class="essay essay--1 essay-dup" aria-hidden="true">
+        <div class="essay-image">
+          <video class="essay-video" src="assets/essay-field-video.mp4" poster="assets/essay-field.png" muted loop playsinline preload="metadata" tabindex="-1"></video>
+        </div>
+        <p class="essay-caption">Why we close up when we need each other the most.</p>
+      </article>
+
+      <article class="essay essay--2 essay-dup" aria-hidden="true">
+        <div class="essay-image">
+          <video class="essay-video" src="assets/essay-stairs-video.mp4" poster="assets/essay-stairs.png" muted loop playsinline preload="metadata" tabindex="-1"></video>
+        </div>
+        <p class="essay-caption">Choosing each other again on the hardest days.</p>
+      </article>
+
+      <article class="essay essay--3 essay-dup" aria-hidden="true">
+        <div class="essay-image">
+          <video class="essay-video" src="assets/essay-house-video.mp4" poster="assets/essay-house.png" muted loop playsinline preload="metadata" tabindex="-1"></video>
+        </div>
+        <p class="essay-caption">The silent battles we fight inside long-term commitment.</p>
+      </article>
+
+      <article class="essay essay--4 essay-dup" aria-hidden="true">
+        <div class="essay-image">
+          <video class="essay-video" src="assets/essay-flower-video.mp4" poster="assets/essay-flowers.png" muted loop playsinline preload="metadata" tabindex="-1"></video>
+        </div>
+        <p class="essay-caption">Relearning the art of an honest apology.</p>
+      </article>
+    </div>
+
+    <div class="journal-cta">
+      <a href="#journals" class="journal-link">Read the journal</a>
+      <div class="journal-arrows">
+        <button type="button" class="arrow-btn" aria-label="Previous essay">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        </button>
+        <button type="button" class="arrow-btn" aria-label="Next essay">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
